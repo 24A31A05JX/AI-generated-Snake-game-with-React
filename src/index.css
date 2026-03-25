@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-digital: 'VT323', monospace;
+}
+
+body {
+  background-color: #050505;
+  color: #00fff9;
+  font-family: var(--font-digital);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.crt::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 50;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+.tear {
+  animation: tear-anim 4s infinite linear;
+}
+
+@keyframes tear-anim {
+  0%, 95% { transform: translateX(0); }
+  96% { transform: translateX(10px) skewX(10deg); filter: hue-rotate(90deg); }
+  97% { transform: translateX(-10px) skewX(-10deg); filter: hue-rotate(-90deg); }
+  98% { transform: translateX(5px) skewX(5deg); }
+  99% { transform: translateX(0); filter: none; }
+}
+
+.shake {
+  animation: shake-anim 0.3s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake-anim {
+  10%, 90% { transform: translate3d(-4px, 2px, 0); }
+  20%, 80% { transform: translate3d(6px, -4px, 0); }
+  30%, 50%, 70% { transform: translate3d(-8px, 6px, 0); }
+  40%, 60% { transform: translate3d(8px, -6px, 0); }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch-text::before {
+  left: 3px;
+  text-shadow: -3px 0 #ff00c1;
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -3px;
+  text-shadow: -3px 0 #00fff9, 3px 3px #ff00c1;
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 80% 0); }
+  20% { clip-path: inset(60% 0 10% 0); }
+  40% { clip-path: inset(40% 0 50% 0); }
+  60% { clip-path: inset(80% 0 5% 0); }
+  80% { clip-path: inset(10% 0 70% 0); }
+  100% { clip-path: inset(30% 0 20% 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 60% 0); }
+  20% { clip-path: inset(30% 0 20% 0); }
+  40% { clip-path: inset(70% 0 10% 0); }
+  60% { clip-path: inset(20% 0 50% 0); }
+  80% { clip-path: inset(50% 0 30% 0); }
+  100% { clip-path: inset(5% 0 80% 0); }
+}
+
+.scanline {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 255, 249, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+  z-index: 40;
+}
+
+@keyframes scanline {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+@keyframes equalizer {
+  0% { height: 20%; }
+  100% { height: 100%; }
+}
+
+.animate-equalizer {
+  animation: equalizer 0.5s ease-in-out infinite alternate;
+}
